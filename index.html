@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Portfolio | Professional Links</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .bg-animation::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 50px) rotate(5deg); }
+            50% { transform: translate(0, 100px) rotate(0deg); }
+            75% { transform: translate(-50px, 50px) rotate(-5deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #c7d2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            color: #a5b4fc;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        .badge i {
+            color: var(--success);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .dashboard-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+        .dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+        .dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+        .dashboard-card:nth-child(4) { animation-delay: 0.4s; }
+        .dashboard-card:nth-child(5) { animation-delay: 0.5s; }
+        .dashboard-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .dashboard-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4),
+                        0 0 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .card-accent {
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            opacity: 0.2;
+        }
+
+        .card-icon.water { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+        .card-icon.water::after { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+        .card-icon.air { background: linear-gradient(135deg, #10b981, #34d399); }
+        .card-icon.air::after { background: linear-gradient(135deg, #10b981, #34d399); }
+        .card-icon.station { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .card-icon.station::after { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .card-icon.hotel1 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .card-icon.hotel1::after { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .card-icon.hotel2 { background: linear-gradient(135deg, #ec4899, #f472b6); }
+        .card-icon.hotel2::after { background: linear-gradient(135deg, #ec4899, #f472b6); }
+        .card-icon.energy { background: linear-gradient(135deg, #ef4444, #f87171); }
+        .card-icon.energy::after { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+        .card-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 15px;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--success);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .visit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .visit-btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .visit-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .visit-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-item i {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Card Hover Overlay */
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .dashboard-card:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h1>Dashboard Portfolio</h1>
+            <p>รวบรวมระบบ Dashboard ทั้งหมดสำหรับการนำเสนอผลงานและรายงานผล</p>
+            <div class="badge">
+                <i class="fas fa-check-circle"></i>
+                <span>All Systems Operational</span>
+            </div>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Total Dashboards</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Active Status</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Water Quality Dashboard -->
+            <div class="dashboard-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-icon water">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <span class="card-tag">Water Quality</span>
+                    <h3>SR Water Quality Dashboard</h3>
+                    <p>ระบบแสดงผลคุณภาพน้ำ สำหรับพื้นที่ศรีราชา แสดงข้อมูลแบบ Real-time พร้อมการวิเคราะห์และแจ้งเตือน</p>
+                    <div class="card-footer">
+                        <div class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                        <a href="https://akradechlao.github.io/saha-sr-wq-dashboard/" target="_blank" class="visit-btn">
+                            เข้าชม <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AQMS Dashboard -->
+            <div class="dashboard-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-icon air">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <span class="card-tag">Air Quality</span>
+                    <h3>AQMS Dashboard</h3>
+                    <p>ระบบแสดงผลคุณภาพอากาศ (Air Quality Monitoring System) แบบ Real-time พร้อมดัชนีคุณภาพอากาศ</p>
+                    <div class="card-footer">
+                        <div class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                        <a href="https://akradechlao.github.io/aqms-dashboard/" target="_blank" class="visit-btn">
+                            เข้าชม <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPIPMMET Station -->
+            <div class="dashboard-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-icon station">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <span class="card-tag">Monitoring Station</span>
+                    <h3>SPIPMMET Station</h3>
+                    <p>สถานีเฝ้าระวัง SPIPMMET สำหรับพื้นที่ศรีราชา แสดงข้อมูลสภาพอากาศและสิ่งแวดล้อมแบบเรียลไทม์</p>
+                    <div class="card-footer">
+                        <div class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                        <a href="https://spipmmet.etc1992.com/station/sriracha" target="_blank" class="visit-btn">
+                            เข้าชม <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kingsquare Hotel -->
+            <div class="dashboard-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-icon hotel1">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <span class="card-tag">Hotel Management</span>
+                    <h3>Kingsquare Hotel</h3>
+                    <p>ระบบจัดการโรงแรม Kingsquare สำหรับ Northern Thai Group พร้อมฟีเจอร์การจองและการจัดการห้องพัก</p>
+                    <div class="card-footer">
+                        <div class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                        <a href="https://kingsquare.northernthai.co.th" target="_blank" class="visit-btn">
+                            เข้าชม <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dusit Suites Hotel -->
+            <div class="dashboard-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-icon hotel2">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <span class="card-tag">Hotel Management</span>
+                    <h3>Dusit Suites Hotel</h3>
+                    <p>ระบบจัดการโรงแรม Dusit Suites สำหรับ Northern Thai Group พร้อมฟีเจอร์การจัดการบริการลูกค้า</p>
+                    <div class="card-footer">
+                        <div class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                        <a href="https://dusitsuites.northernthai.co.th" target="_blank" class="visit-btn">
+                            เข้าชม <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Met PT -->
+            <div class="dashboard-card">
+                <div class="card-accent"></div>
+                <div class="card-content">
+                    <div class="card-icon energy">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <span class="card-tag">Energy Management</span>
+                    <h3>All Met PT</h3>
+                    <p>ระบบจัดการพลังงาน All Met PT สำหรับ Northern Thai Group ติดตามและวิเคราะห์การใช้พลังงาน</p>
+                    <div class="card-footer">
+                        <div class="status">
+                            <span class="status-dot"></span>
+                            Online
+                        </div>
+                        <a href="https://allmetpt.northernthai.co.th/" target="_blank" class="visit-btn">
+                            เข้าชม <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Portfolio 2024</span>
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-code"></i>
+                    <span>Web Developer</span>
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact for more info</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
